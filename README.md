@@ -4,7 +4,7 @@ Open `index.html` in de hoofdmap. Zolang er één spel is, opent de eerste zaak 
 
 ## Spellen
 
-- [01 · De verdwenen server](spellen/01-de-verdwenen-server/index.html) — hoofdstuk 1 (detectivebureau) en hoofdstuk 2 (stadsplein)
+- [01 · De verdwenen server](spellen/01-de-verdwenen-server/index.html) — hoofdstuk 1 (detectivebureau), hoofdstuk 2 (stadsplein) en hoofdstuk 3 (ICT-servicedesk)
 
 ## Een spel toevoegen
 
@@ -19,3 +19,15 @@ Bestanden die meerdere spellen gebruiken krijgen een plek in `gedeeld/` naast `s
 ## Overstappen vanaf versie 1
 
 Plaats de inhoud van de zip in de hoofdmap van de repository en vervang de oude indexpagina. Na controle kan de oude `bureau.png` uit de hoofdmap weg. De afbeelding staat nu in de spelmap.
+
+## Versie 1.3
+
+Pak de update uit in de hoofdmap met behoud van de mappenstructuur. Bij een al voltooid tweede hoofdstuk klik je op de glazen deur en daarna op **Naar de ICT-servicedesk**. Je hoeft je browsergegevens niet te wissen.
+
+### Geluid
+
+Open **Menu → Geluidstest**. Je hoort twee piepjes en een zin van shAArlok. Met **Browserstem** kies je de Nederlandse spraakfunctie van je apparaat. Met **Robotstem** schakel je terug naar sprAAk. De voorkeur blijft lokaal bewaard. De eerste keer moeten de robotstemmen laden. Na 1,7 seconde probeert het spel alvast een browserstem. Bij een lokaal geopend bestand werkt alleen de browserstem. Druk op **Herhaal** om een gesproken zin nogmaals te horen.
+
+### Hoofdstuk 3
+
+De spelregels staan in `js/hoofdstuk-3.js`. De geluidsfuncties staan in `js/geluid.js`. Alle hoofdstukken gebruiken dezelfde voortgang. Via **Menu → Opnieuw** aan de balie start je alleen hoofdstuk 3 opnieuw.

@@ -28,3 +28,24 @@ main.plein{background-image:url(../afbeeldingen/plein.png)}
 .lijst button{width:100%;display:grid;grid-template-columns:15% 23% 26% 36%;padding:10px 6px;text-align:left;background:#fff0c9;color:#241e17;border-bottom:1px dashed #816344;font-weight:600}
 .lijst button:hover,.lijst button:focus{background:#ffcc72}
 .logboek{padding:16px;background:#061915;color:#94ffcb;font:18px/1.6 monospace;border:1px solid #649586}
+#spraakstatus{float:right;font:600 13px system-ui;color:#b7e9e3;margin-top:6px;letter-spacing:0}
+main.desk{background-image:url(../afbeeldingen/balie.png)}
+.desk #steam,.desk #fan,.desk #slip{display:none}
+.desk #rain{inset:0 85% 56% 0}
+.desk #task{width:261px}
+.desk nav button{width:70px}
+.opname{position:relative;background:url(../afbeeldingen/camera.png) center/cover;height:290px;outline:2px solid #ffe6af}
+.opname button{position:absolute;cursor:zoom-in}
+.opname button:hover,.opname button:focus-visible{outline:2px dashed #ffd98c;background:#ffd98c22}
+.opname button:nth-child(1){inset:26% 51% 42% 28%}
+.opname button:nth-child(2){inset:15% 24% 43% 49%}
+.opname button:nth-child(3){inset:58% 27% 18% 55%}
+.toestel{background:#0b191d;padding:15px;border-radius:10px}
+output{display:block;text-align:center;font: bold 32px monospace;color:#85ffd8;padding-bottom:12px}
+.cijfers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cijfers button{background:#355055;border:1px solid #658082;padding:8px;border-radius:5px;font-weight:bold}
+.cijfers button:hover{background:#89532b}
+.desk #shade:not(.talk):not(.camera) article{width:650px;padding:18px 26px}
+.desk #shade:not(.talk):not(.camera) p{margin:8px 0 12px;line-height:1.32}
+.desk .logboek{padding:10px 15px;line-height:1.4}
+.desk .note{padding:9px}

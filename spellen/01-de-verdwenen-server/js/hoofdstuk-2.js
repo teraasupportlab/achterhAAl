@@ -1,13 +1,13 @@
 // Zaak 01 • Hoofdstuk 2. Het dossier blijft bewaard als je terugloopt.
 function wissel(plein){
  close();held='';room.replaceChildren();room.className='';label.hidden=true;
- s.plein=plein;main.classList.toggle('plein',plein);
+ s.desk=false;main.classList.remove('desk');s.plein=plein;main.classList.toggle('plein',plein);
  if(plein)pleinPlekken();else kantoor();
  draw()
 }
 function naarPlein(){wissel(true)}
 function pleinTaak(){
- return !s.foto?'Praat met ReporterAA':!s.label?'Onderzoek de foto':!s.rit?'Zoek de juiste rit':!s.route?'Zoek de ingang':!s.binnen?(held?'Klik op de paslezer':'Gebruik je toegangspas'):'Bekijk de melding'
+ return !s.foto?'Praat met ReporterAA':!s.label?'Onderzoek de foto':!s.rit?'Zoek de juiste rit':!s.route?'Zoek de ingang':!s.binnen?(held?'Klik op de paslezer':'Gebruik je toegangspas'):'Open de glazen deur'
 }
 function pleinTas(btn){
  btn('Pas',()=>{held=held?'':'Pas';draw();if(held&&!s.route){held='';draw();line('Eerst uitzoeken waar ik moet zijn.')}})
@@ -21,10 +21,10 @@ function pleinKaart(){
  panel('TerAAstad','<p>Je staat op het stadsplein. De wegwijzer wijst je naar de juiste ingang.</p><p>Je kunt terug naar het bureau. Via de voordeur kom je weer op het plein. Je aanwijzingen blijven bewaard.</p>',[['Naar het bureau',()=>wissel(false)],['Op het plein blijven',close]],'Bureau → Stadsplein → Servicedesk')
 }
 function pleinMenu(){
- panel('AchterhAAl','<p>Klik op voorwerpen en praat met ReporterAA. Gebruik de loep om alle klikplekken te zien. Je boek bewaart de aanwijzingen.</p><p>Met de kaart kun je terug naar het bureau.</p>',[['Opnieuw',()=>panel('Hoofdstuk 2 opnieuw?','<p>Je houdt je toegangspas en alle voortgang uit hoofdstuk 1.</p>',[['Annuleren',pleinMenu],['Begin opnieuw',()=>{for(const k of ['foto','label','rit','route','binnen','duif','tips','stap','niveau'])delete s[k];naarPlein()}]],'Stadsplein')],['Notitieboek',pleinBoek],['Verder spelen',close]],'De verdwenen server • Hoofdstuk 2')
+ panel('AchterhAAl','<p>Klik op voorwerpen en praat met ReporterAA. Gebruik de loep om alle klikplekken te zien. Je boek bewaart de aanwijzingen.</p><p>Met de kaart kun je terug naar het bureau.</p>',[['Geluidstest',geluidTest],['Opnieuw',()=>panel('Hoofdstuk 2 opnieuw?','<p>Je houdt je toegangspas en alle voortgang uit hoofdstuk 1.</p>',[['Annuleren',pleinMenu],['Begin opnieuw',()=>{for(const k of ['foto','label','rit','route','binnen','duif','tips','stap','niveau'])delete s[k];naarPlein()}]],'Stadsplein')],['Notitieboek',pleinBoek],['Verder spelen',close]],'De verdwenen server • Hoofdstuk 2')
 }
 function pleinHint(){
- let h=!s.foto?['Iemand wil je iets laten zien.','Zoek de robot met de camera.','Klik op ReporterAA.']:!s.label?['Kijk achter de marktkraam.','Wat staat er bij de bus?','Open Foto en klik op de zwarte server.']:!s.rit?['Zoek de vertrektijden op het plein.','Kijk op het bord bij de klok. Vergelijk nummer én tijd.','Kies rit 42. SRV-17 stond om 10.14 uur nog op het plein.']:!s.route?['Waar ging rit 42 heen?','Kijk op de wegwijzer.','Kies ICT-servicedesk op de wegwijzer.']:s.binnen?['Klik op de paslezer om de melding terug te lezen.']:['De deur heeft geen sleutelgat.','Kies Pas in de balk onderaan.','Klik met je pas op de lezer bij de glazen deur.'];
+ let h=!s.foto?['Iemand wil je iets laten zien.','Zoek de robot met de camera.','Klik op ReporterAA.']:!s.label?['Kijk achter de marktkraam.','Wat staat er bij de bus?','Open Foto en klik op de zwarte server.']:!s.rit?['Zoek de vertrektijden op het plein.','Kijk op het bord bij de klok. Vergelijk nummer én tijd.','Kies rit 42. SRV-17 stond om 10.14 uur nog op het plein.']:!s.route?['Waar ging rit 42 heen?','Kijk op de wegwijzer.','Kies ICT-servicedesk op de wegwijzer.']:s.binnen?['Klik op de glazen deur en ga naar de ICT-servicedesk.']:['De deur heeft geen sleutelgat.','Kies Pas in de balk onderaan.','Klik met je pas op de lezer bij de glazen deur.'];
  if(s.stap!==pleinTaak()){s.stap=pleinTaak();s.niveau=0}
  let i=s.niveau||0;s.niveau=Math.min(h.length-1,i+1);s.tips=(s.tips||0)+1;save();
  panel('Een tip van shAArlok','<p>'+h[i]+'</p>',[['Terug',close],...(i<h.length-1?[['Nog een tip',pleinHint]]:[])],'Stadsplein • Hint '+(i+1)+' van '+h.length);voice(h[i])
@@ -55,7 +55,7 @@ function lezer(){
  dialogue([['shAArlok','Groen licht! Hé, op het scherm staat wanneer mijn pas hier voor het laatst is gebruikt.'],['shAArlok','Zaterdag om tien uur zesentwintig? Toen zat ik thuis een kruiswoordpuzzel op te lossen. Zes letters, begint met een S…'],['sAArtje','shAArlok? Kom snel binnen. Op de camerabeelden zie ik iemand met precies jouw hoed!']],eindePlein)
 }
 function eindePlein(){
- stop();panel('Twee keer shAArlok?','<div class="logboek">PAS • INSPECTEUR SHAARLOK<br>Za 10.26　Toegang verleend<br>Ma 08.19　Toegang verleend</div><p>Zes minuten na het vertrek van rit 42 ging de deur open met jouw pas. Wie droeg jouw hoed?</p><small>Hoofdstuk 2 voltooid · Hints '+(s.tips||0)+' · Geheim '+Number(!!s.duif)+'/1</small><p>Wordt vervolgd bij de ICT-servicedesk.</p>',[['Terug naar het plein',close]],'De verdwenen server • Paslezer')
+ stop();panel('Twee keer shAArlok?','<div class="logboek">PAS • INSPECTEUR SHAARLOK<br>Za 10.26　Toegang verleend<br>Ma 08.19　Toegang verleend</div><p>Zes minuten na het vertrek van rit 42 ging de deur open met jouw pas. Wie droeg jouw hoed?</p><small>Hoofdstuk 2 voltooid · Hints '+(s.tips||0)+' · Geheim '+Number(!!s.duif)+'/1</small><p>sAArtje wacht op je bij de ICT-servicedesk.</p>',[['Terug naar het plein',close],['Naar de ICT-servicedesk',naarDesk]],'De verdwenen server • Paslezer')
 }
 function pleinPlekken(){
  spot('ReporterAA',120,108,177,315,reporter);
