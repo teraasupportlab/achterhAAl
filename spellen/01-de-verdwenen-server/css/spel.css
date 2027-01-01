@@ -49,3 +49,18 @@ output{display:block;text-align:center;font: bold 32px monospace;color:#85ffd8;p
 .desk #shade:not(.talk):not(.camera) p{margin:8px 0 12px;line-height:1.32}
 .desk .logboek{padding:10px 15px;line-height:1.4}
 .desk .note{padding:9px}
+main.onder{background-image:url(../afbeeldingen/kelder.png)}
+main.kluis{background-image:url(../afbeeldingen/kluis.png)}
+:is(.onder,.kluis) :is(#rain,#fan,#slip,#steam){display:none}
+:is(.onder,.kluis) #shade:not(.talk) article{width:685px;padding:18px 26px;position:relative}
+:is(.onder,.kluis) p{margin:8px 0 12px;line-height:1.35}
+.bewijs{height:163px;background:url(../afbeeldingen/kluis.png) center 46%/cover;border:6px solid #fff1cc;filter:sepia(.4)}
+.poorten{display:flex;gap:14px;padding:14px;background:#06151a;margin:15px 0}
+.poorten button{flex:1;background:#23363b;border:2px solid #829295;padding:10px;font-weight:bold}
+.poorten button:before{content:'';display:block;margin:0 auto 8px;width:42px;height:26px;border:4px solid #c0bdb3;background:repeating-linear-gradient(90deg,#112 0 3px,#d8ab55 3px 5px) top/100% 7px no-repeat,#131317}
+.poorten button:hover{border-color:gold}
+.stempel{position:absolute;right:26px;top:20px;transform:rotate(6deg);color:#94efb1;border:4px double;padding:6px 12px;font-weight:900;letter-spacing:2px}
+.kluis.verbonden:before{content:'●  SRV-17   /   ONLINE';position:absolute;top:308px;left:440px;background:#032626;border:1px solid #82ffa0;color:#82ffa0;padding:7px;font:700 12px monospace}
+main.desk #shade.kastbeeld article{width:708px;padding:13px 22px}
+#shade.kastbeeld h1{font-size:23px;margin:0 0 6px}
+.kastfoto{display:block;width:100%;height:325px;object-fit:contain;background:#081318;margin-bottom:7px}

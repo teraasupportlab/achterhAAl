@@ -1,12 +1,58 @@
 <!doctype html>
 <html lang="nl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AchterhAAl</title>
-  <meta http-equiv="refresh" content="0; url=spellen/01-de-verdwenen-server/index.html">
-</head>
-<body>
-  <a href="spellen/01-de-verdwenen-server/index.html">Open zaak 01 · De verdwenen server</a>
-</body>
-</html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AchterhAAl · De zaken van shAArlok</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse,#42301e,#100e0a 75%);display:grid;place-items:center;color:#ffedc5;font-family:Georgia,serif}
+main{width:min(100vw,200dvh,1000px);container-type:inline-size}
+.board{height:50cqw;padding:0 1.65cqw 1.6cqw;background:repeating-linear-gradient(3deg,#11070433 0,transparent 2px,transparent 5px),radial-gradient(ellipse at 42% 0,#82471f,#381e10 56%,#1e1009);border-radius:1cqw;box-shadow:0 2cqw 6cqw #0009,inset 0 0 0 .24cqw #b48043,inset 0 0 0 .55cqw #321706,inset 0 0 0 .65cqw #906331}
+header{height:7.6cqw;display:flex;align-items:center;padding:0 1cqw;gap:1.35cqw}
+h1{font:bold italic 4.65cqw Georgia;margin:0;letter-spacing:-.24cqw;transform:rotate(-3deg) skew(-7deg);color:#ffc449;background:linear-gradient(#ffef98 20%,#ffb02a 52%,#ef5719 83%);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(.15cqw .25cqw #3c1106) drop-shadow(.15cqw .2cqw #120a03)}
+svg{flex:1;height:6cqw;width:10cqw}
+.portrait{width:5.7cqw;height:5.7cqw;border-radius:50%;border:.23cqw solid #e6b96c;background:url(spellen/01-de-verdwenen-server/afbeeldingen/bureau.png) 49% 41%/450% auto;box-shadow:0 .25cqw .6cqw #140805}
+h2{font:bold 2.45cqw Georgia;margin:0;text-shadow:0 .2cqw .25cqw #160802}
+:root{--r0:5%;--r1:49%;--r2:93%}nav{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1.1cqw;height:40.8cqw}
+.tile{position:relative;isolation:isolate;border:.18cqw solid #ab7940;border-radius:.65cqw;background:#20150d;overflow:hidden;box-shadow:0 .35cqw .55cqw #0d0404;color:#ffebc5;text-decoration:none}
+.tile:before,.tile:after{content:"";position:absolute;inset:0;z-index:-1}
+.tile:before{background:url(afbeeldingen/zaken.webp) var(--x) var(--y)/306% auto;filter:saturate(.75);transition:transform .35s}
+.tile:after{background:linear-gradient(transparent 35%,#170b0366 56%,#120901f5 89%);box-shadow:inset 0 0 1.2cqw #180c03,inset 0 0 0 .23cqw #2f1e0f,inset 0 0 0 .3cqw #e3b36288}
+b,small{position:absolute;top:.7cqw;font:700 1.1cqw Arial;letter-spacing:.08cqw;text-transform:uppercase}
+b{left:.72cqw;background:linear-gradient(135deg,#ffdfa0,#ca934d);color:#381b08;padding:.38cqw .74cqw;box-shadow:0 .2cqw .4cqw #180e07;transform:rotate(-3deg)}
+small{right:.75cqw;color:#f2d5a4;padding:.36cqw .65cqw;background:#1a110be8;border:1px solid #cb995d88;border-radius:.3cqw;font-size:.98cqw}
+strong{position:absolute;bottom:.94cqw;left:0;width:100%;text-align:center;font-size:2.08cqw;text-shadow:0 .18cqw .25cqw black}
+a.tile{border-color:#ffcf61;box-shadow:0 0 1cqw #ffb22b99,0 0 0 .14cqw #ffc145}
+a.tile:before{filter:none}
+a small{background:#ffcf63;color:#391b05}
+a:hover:before,a:focus-visible:before{transform:scale(1.07)}
+a:focus-visible{outline:.3cqw solid white;outline-offset:.2cqw}
+@media(max-aspect-ratio:1/1){
+main{width:100%}.board{height:auto;padding:0 3cqw 3cqw}header{height:15cqw}h1{font-size:7cqw}h2{font-size:3.7cqw}.portrait{width:9cqw;height:9cqw}nav{height:auto;grid-template-columns:1fr;grid-template-rows:none;gap:3cqw}.tile{height:35cqw;border-radius:1.6cqw}strong{font-size:6cqw;bottom:2.2cqw}b,small{font-size:3cqw;top:2cqw;padding:1cqw 2cqw}b{left:2cqw}small{right:2cqw}}
+a.klaar small{background:#a6e2b9;color:#183825}</style>
+<main><div class="board">
+<header><h1>AchterhAAl</h1>
+<svg viewBox="0 0 350 60" aria-hidden="true" fill="none" stroke="#e7ad61" stroke-width="2"><path d="M5 42C65 -24 125 82 168 41S96 3 133 37S252 -19 318 32" stroke-dasharray="6 5"/><path d="M313 24l16 16m-1-18-14 20" stroke="#ff7940" stroke-width="4"/></svg>
+<div class="portrait"></div><h2>De zaken van shAArlok</h2></header>
+<nav aria-label="Kies een zaak">
+<a class="tile" href="spellen/01-de-verdwenen-server/index.html" style="--x:0.5%;--y:var(--r0)"><b>Zaak 01</b><strong>De verdwenen server</strong><small>▶ Speel</small></a>
+<a class="tile" href="spellen/02-de-verdwenen-bestanden/index.html" style="--x:50%;--y:var(--r0)"><b>Zaak 02</b><strong>De verdwenen bestanden</strong><small>▶ Speel</small></a>
+<a class="tile" href="spellen/03-de-verdachte-e-mail/index.html" style="--x:99.5%;--y:var(--r0)"><b>Zaak 03</b><strong>De verdachte e-mail</strong><small>▶ Speel</small></a>
+<a class="tile" href="spellen/04-de-mysterieuze-usb-stick/index.html" style="--x:0.5%;--y:var(--r1)"><b>Zaak 04</b><strong>De mysterieuze USB-stick</strong><small>▶ Speel</small></a>
+<a class="tile" href="spellen/05-de-nachtelijke-inlog/index.html" style="--x:50%;--y:var(--r1)"><b>Zaak 05</b><strong>De nachtelijke inlog</strong><small>▶ Speel</small></a>
+<a class="tile" href="spellen/06-de-verdwenen-laptop/index.html" style="--x:99.5%;--y:var(--r1)"><b>Zaak 06</b><strong>De verdwenen laptop</strong><small>▶ Speel</small></a>
+<a class="tile" href="spellen/07-de-trage-computer/index.html" style="--x:0.5%;--y:var(--r2)"><b>Zaak 07</b><strong>De trage computer</strong><small>▶ Speel</small></a>
+<a class="tile" href="spellen/08-de-digitale-voetafdruk/index.html" style="--x:50%;--y:var(--r2)"><b>Zaak 08</b><strong>De digitale voetafdruk</strong><small>▶ Speel</small></a>
+<a class="tile" href="spellen/09-de-saboteur/index.html" style="--x:99.5%;--y:var(--r2)"><b>Zaak 09</b><strong>De saboteur</strong><small>▶ Speel</small></a>
+</nav></div></main>
+<script>
+function toonVoortgang(){
+ document.querySelectorAll('a.tile').forEach((a,i)=>{
+ try{const s=JSON.parse(localStorage.getItem('achterhaal.zaak'+String(i+1).padStart(2,'0')+'.v1') ?? (i ? null : localStorage.getItem('achterhaal.kantoor.v1')));
+ const klaar=i?s?.stap===3:s?.opgelost;
+ a.querySelector('small').textContent=klaar?'✓ Opgelost':(i?s?.gelezen?.length:s?.started)?'▶ Verder spelen':'▶ Speel';
+ a.classList.toggle('klaar',!!klaar)}catch{}
+ })
+}
+toonVoortgang();addEventListener('pageshow',toonVoortgang);addEventListener('storage',toonVoortgang)
+</script></html>

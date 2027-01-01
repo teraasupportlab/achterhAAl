@@ -1,5 +1,6 @@
 // Hoofdstuk 3 • De man met de hoed
 function naarDesk(){
+ delete s.laat;main.classList.remove('onder','kluis');
  close();held='';room.replaceChildren();room.className='';label.hidden=true;
  s.plein=true;s.desk=true;s.balie??={};main.classList.remove('plein');main.classList.add('desk');
  spot('sAArtje',145,131,212,169,saar);
@@ -13,14 +14,14 @@ function naarDesk(){
  spot('Koffiemok',337,305,64,69,()=>line('Een koude koffie met een vel erop. Ik zal hem bij de gevonden voorwerpen zetten.'));
  spot('Schilderij',616,96,157,102,()=>{s.balie.geheim=true;save();line('In de weerspiegeling van de brug staat mijn robotmuis in een roeiboot. Mysterie van de verdwenen kaas opgelost!')},'🐭');
  spot('Ordners',386,75,97,88,()=>line('Een hele map met als titel: Waarom we papierloos werken. Deel acht.'));
- spot('Raam',6,63,131,221,()=>line('Op het plein interviewt ReporterAA een duif. Die praat alleen als ze brood krijgt.'));
+ spot('Raam',6,63,131,221,()=>kastFoto(close));
  draw()
 }
 function fase(){
  const d=s.balie;
  return [d.start,d.klok,d.spore,d.bon,d.rit,d.toegang,d.klaar,false].findIndex(x=>!x)
 }
-function deskTaak(){return ['Praat met sAArtje','Controleer de cameraklok','Vind de juiste opname','Haal de rittenlijst op','Koppel de rit aan de server','Bel de transportcentrale','Open de blauwe deur','Lees de laatste melding'][fase()]}
+function deskTaak(){return ['Praat met sAArtje','Controleer de cameraklok','Vind de juiste opname','Haal de rittenlijst op','Koppel de rit aan de server','Bel de transportcentrale','Open de blauwe deur','Ga door de blauwe deur'][fase()]}
 function deskTas(btn){
  btn('Pas',()=>line('Deze pas lag zaterdag onder een muis. Hoe kan de deur mij dan herkend hebben?'));
  if(s.balie.spore){icons.Beeld='M2 5H26V21H2ZM10 25H18M14 21V25M11 9L18 13L11 17Z';btn('Beeld',beeld)}
@@ -29,7 +30,7 @@ function deskTas(btn){
 function deskBoek(){
  const d=s.balie;
  const regels=['Za 10.26 • De paslezer meldt mijn naam bij de ingang.',d.klok&&'De camera loopt vier minuten achter op de paslezer.',d.spore&&'Beeld 10.22 • Een kar met een gele bliksem en mijn hoed.',d.bon&&'Opdracht van sAArtje • Zoek SRV-17 op de rittenlijst.',d.rit&&'Rit 63 • Gele bliksem • SRV-17 • Transport, toestel 263.',d.toegang&&'De kar gebruikte een leenpas. De blauwe deur is vrijgegeven.',d.klaar&&'De kar kwam leeg terug uit de kelder.'];
- panel('Mijn notitieboek','<p>'+regels.filter(Boolean).join('<br>')+'</p><small>Volgende stap</small><p>'+deskTaak()+'</p>',[['Terug',close]],'Servicedesk • '+Number(!!d.geheim)+'/1 geheim')
+ panel('Mijn notitieboek','<p>'+regels.filter(Boolean).join('<br>')+'</p><small>Volgende stap</small><p>'+deskTaak()+'</p>',[['Foto serverkast',()=>kastFoto(deskBoek)],['Terug',close]],'Servicedesk • '+Number(!!d.geheim)+'/1 geheim')
 }
 function deskMenu(){
  panel('AchterhAAl','<p>Onderzoek de balie. Met de loep zie je alle klikplekken. Je aanwijzingen staan in het boek.</p><p>Hoor je niets? Kies Geluidstest om de piepjes en de stem te controleren.</p>',[['Geluidstest',geluidTest],['Opnieuw',()=>panel('Hoofdstuk 3 opnieuw?','<p>Je behoudt je voortgang in het bureau en op het plein.</p>',[['Annuleren',deskMenu],['Begin opnieuw',()=>{s.balie={};naarDesk()}]],'ICT-servicedesk')],['Verder spelen',close]],'De verdwenen server • Hoofdstuk 3')
@@ -102,5 +103,10 @@ function centrale(){
 function blauweDeur(){
  if(!s.balie.toegang)return line('De deur zit dicht. Alleen de transportcentrale kan hem voor ons openen.');
  const d=s.balie;d.klaar=true;draw();sound(410);sound(650,.3,.2);
- panel('De lege kar','<div class="logboek">10.31　◆　SRV-17 naar kelder B<br>10.34　◆　Kar leeg terug<br>10.35　　 Licht in kelder B uit</div><p>Achter de deur klinkt een zacht gezoem. Dan schuift er een briefje onder de deur door.</p><p class="note">Laat het licht uit. Ik ben nog bezig.</p><small>Hoofdstuk 3 voltooid · Hints '+(d.tips||0)+' · Geheim '+Number(!!d.geheim)+'/1</small><p>Wordt vervolgd in de kelder.</p>',[['Terug naar de balie',close]],'De verdwenen server • ICT-servicedesk');voice('Laat het licht uit. Ik ben nog bezig. Wie zit daar beneden?')
+ panel('De lege kar','<div class="logboek">10.31　◆　SRV-17 naar kelder B<br>10.34　◆　Kar leeg terug<br>10.35　　 Licht in kelder B uit</div><p>Achter de deur klinkt een zacht gezoem. Dan schuift er een briefje onder de deur door.</p><p class="note">Laat het licht uit. Ik ben nog bezig.</p><small>Hoofdstuk 3 voltooid · Hints '+(d.tips||0)+' · Geheim '+Number(!!d.geheim)+'/1</small><p>Achter de blauwe deur loopt een trap naar beneden.</p>',[['Terug naar de balie',close],['Naar kelder B',()=>naarSlot(4)]],'De verdwenen server • ICT-servicedesk');voice('Laat het licht uit. Ik ben nog bezig. Wie zit daar beneden?')
+}
+
+function kastFoto(terug){
+ panel('De lege serverkast','<img class="kastfoto" src="afbeeldingen/ictmcc.png" alt="Links achter het glas hangen losse kabels in een leeg serverrek.">',[['Terug',terug]],'Zaak 01 • Bewijsfoto van ICTMCC');
+ shade.className='kastbeeld'
 }
