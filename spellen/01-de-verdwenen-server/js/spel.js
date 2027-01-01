@@ -14,7 +14,8 @@ if(location.protocol.startsWith('http')){
 }
 function voice(t,who='shAArlok'){
  stop();if(s.mute)return;let id=serial,profile=who.toLowerCase();
- function local(){if(serial!==id||!window.speechSynthesis)return;let u=new SpeechSynthesisUtterance(t.replaceAll('shAArlok','Sjarlok').replaceAll('sAArtje','Saartje'));u.lang='nl-NL';u.rate=.96;u.pitch=who==='sAArtje'?1.24:.84;speechSynthesis.speak(u)}
+ if(!profiles[profile])profile=Object.keys(profiles).find(k=>profiles[k]?.name?.toLowerCase()===who.toLowerCase())||profile;
+ function local(){if(serial!==id||!window.speechSynthesis)return;let u=new SpeechSynthesisUtterance(t.replaceAll('shAArlok','Sjarlok').replaceAll('sAArtje','Saartje'));u.lang='nl-NL';u.rate=.96;u.pitch=['sAArtje','ReporterAA'].includes(who)?1.24:.84;speechSynthesis.speak(u)}
  if(profiles[profile]&&window.SprAAk?.speak&&window.SprAAk?.stop){try{Promise.resolve(SprAAk.speak(t,{profile,published:true})).catch(local);return}catch{}}
  local()
 }
@@ -39,7 +40,7 @@ function phone(){
  clearInterval(ringTimer);$('#pulse').hidden=true;
  dialogue([['sAArtje','shAArlok! Je moet onmiddellijk naar de servicedesk komen. We hebben een enorm probleem!'],['shAArlok','Is het koffiezetapparaat weer kapot?'],['sAArtje','Dat ook! Niemand kan inloggen en we kunnen niet bij onze bestanden. De hele administratie ligt stil!'],['shAArlok','Hebben jullie de server al gecontroleerd?'],['sAArtje','Dat is nu juist het probleem. De server is weg!'],['shAArlok','Weg? Een server heeft toch geen benen?'],['sAArtje','Kom alsjeblieft kijken!'],['shAArlok','Ik kom eraan! Even mijn toegangspas pakken… Waar heb ik die nou gelaten?']],()=>{close();s.call=true;draw()})
 }
-function task(){return !s.call?'Neem de telefoon op':s.pass?'Vertrek via de deur':s.fed?'Pak de toegangspas':s.cheese?'Geef de muis het kaasje':s.mouse?'Zoek iets voor de muis':s.note?'Zoek bij de oude zaken':'Vind je toegangspas'}
+function task(){if(s.plein)return pleinTaak();return !s.call?'Neem de telefoon op':s.pass?'Vertrek via de deur':s.fed?'Pak de toegangspas':s.cheese?'Geef de muis het kaasje':s.mouse?'Zoek iets voor de muis':s.note?'Zoek bij de oude zaken':'Vind je toegangspas'}
 const icons={
  Boek:'M4 3H21V25H4Q1 23 4 21H21M7 3V21M11 9H17M11 13H16',
  Kaart:'M2 5L10 2L18 5L26 2V22L18 25L10 22L2 25ZM10 2V22M18 5V25',
@@ -53,18 +54,18 @@ const icons={
 function draw(){
  save();clearInterval(ringTimer);$('#pulse').hidden=!s.started||s.call;$('#slip').hidden=!s.note;
  if(s.started&&!s.call)ringTimer=setInterval(()=>{if(shade.hidden)ring()},3100);
- nav.innerHTML='<div id="task"><small>01 &nbsp; / &nbsp; Detectivebureau</small>'+task()+'</div>';
+ nav.innerHTML='<div id="task"><small>'+(s.plein?'02 &nbsp; / &nbsp; Stadsplein':'01 &nbsp; / &nbsp; Detectivebureau')+'</small>'+task()+'</div>';
  function btn(n,f){let b=document.createElement('button');b.innerHTML='<svg viewBox="0 0 28 28"><path d="'+icons[n]+'"/></svg>'+n;b.onclick=f;b.classList.toggle('active',n===held);nav.append(b)}
  btn('Boek',book);btn('Kaart',map);btn('Loep',()=>{room.classList.toggle('show');draw()});nav.lastChild.classList.toggle('active',room.classList.contains('show'));
- if(s.cheese)btn('Kaasje',()=>{held=held?'':'Kaasje';draw();if(held)$('#task').lastChild.textContent='Klik nu op de robotmuis'});else if(s.pass)btn('Pas',()=>line('Inspecteur shAArlok. Toegang tot Ter AA. De foto is van vóór mijn laatste poetsbeurt.'));
+ if(s.plein)pleinTas(btn);else if(s.cheese)btn('Kaasje',()=>{held=held?'':'Kaasje';draw();if(held)$('#task').lastChild.textContent='Klik nu op de robotmuis'});else if(s.pass)btn('Pas',()=>line('Inspecteur shAArlok. Toegang tot Ter AA. De foto is van vóór mijn laatste poetsbeurt.'));
  if(!s.cheese&&!s.pass){nav.insertAdjacentHTML('beforeend','<div class="slot">+</div>')}
  nav.insertAdjacentHTML('beforeend','<div style="flex:1"></div>');
  btn('Hint',hint);btn(s.mute?'Stil':'Geluid',()=>{stop();s.mute=!s.mute;draw();sound(520)});btn('Menu',menu)
 }
-function book(){panel('Mijn notitieboek','<p>'+[s.call?'sAArtje meldt dat de centrale server weg is. Niemand kan inloggen.':'Maandag, 08.07 uur. Een rustige ochtend in TerAAstad.',s.note?'Briefje onder de lamp gevonden. “Pas opgeborgen bij de oude zaken.”':'',s.mouse?'Een robotmuis bewaakt het archief.':'',s.fed?'De muis heeft het metalen kaasje aangenomen.':'',s.pass?'Toegangspas op zak.':''].filter(Boolean).join('<br>')+'</p><small>Volgende stap</small><p>'+task()+'</p>',[['Terug',close]],'Zaak 01  •  '+(s.logo?1:0)+'/1 verborgen merkteken')}
-function map(){panel('TerAAstad','<p>Je bent in het detectivebureau. Vanaf de voordeur loop je naar het stadsplein. Daar vind je de wegwijzer naar de ICT-servicedesk.</p><p>Het stadsplein hoort bij hoofdstuk 2.</p>',[['Terug',close]],'Route • Bureau → Stadsplein → Servicedesk')}
-function menu(){panel('AchterhAAl','<p>Onderzoek het kantoor. De loep laat alle klikplekken zien. Met de knop Hint krijg je steeds iets meer hulp.</p><p>Je voortgang wordt waar mogelijk in deze browser bewaard. Druk op M voor geluid en op L voor de loep.</p>',[['Opnieuw',()=>panel('Opnieuw beginnen?','<p>Je wist je voortgang in het detectivebureau.</p>',[['Annuleren',menu],['Wis en begin',()=>{s={mute:s.mute};held='';room.className='';close();start()}]])],['Notitieboek',book],['Verder spelen',close]],'De verdwenen server • Hoofdstuk 1')}
-function hint(){
+function book(){if(s.plein)return pleinBoek();panel('Mijn notitieboek','<p>'+[s.call?'sAArtje meldt dat de centrale server weg is. Niemand kan inloggen.':'Maandag, 08.07 uur. Een rustige ochtend in TerAAstad.',s.note?'Briefje onder de lamp gevonden. “Pas opgeborgen bij de oude zaken.”':'',s.mouse?'Een robotmuis bewaakt het archief.':'',s.fed?'De muis heeft het metalen kaasje aangenomen.':'',s.pass?'Toegangspas op zak.':''].filter(Boolean).join('<br>')+'</p><small>Volgende stap</small><p>'+task()+'</p>',[['Terug',close]],'Zaak 01  •  '+(s.logo?1:0)+'/1 verborgen merkteken')}
+function map(){if(s.plein)return pleinKaart();panel('TerAAstad','<p>Je bent in het detectivebureau. Vanaf de voordeur loop je naar het stadsplein. Daar vind je de wegwijzer naar de ICT-servicedesk.</p><p>Het stadsplein hoort bij hoofdstuk 2.</p>',[['Terug',close]],'Route • Bureau → Stadsplein → Servicedesk')}
+function menu(){if(s.plein)return pleinMenu();panel('AchterhAAl','<p>Onderzoek het kantoor. De loep laat alle klikplekken zien. Met de knop Hint krijg je steeds iets meer hulp.</p><p>Je voortgang wordt waar mogelijk in deze browser bewaard. Druk op M voor geluid en op L voor de loep.</p>',[['Opnieuw',()=>panel('Opnieuw beginnen?','<p>Je wist je voortgang in beide hoofdstukken.</p>',[['Annuleren',menu],['Wis en begin',()=>{s={mute:s.mute};held='';room.className='';close();start()}]])],['Notitieboek',book],['Verder spelen',close]],'De verdwenen server • Hoofdstuk 1')}
+function hint(){if(s.plein)return pleinHint();
  let h=!s.call?['Er rinkelt iets.','Kijk links op het bureau.','Klik op de rode telefoon.']:s.pass?['Je hebt alles bij je.','Je kunt nu naar buiten.','Klik op de houten deur links.']:s.fed?['De muis heeft plaatsgemaakt.','Kijk nog eens in de open archieflade.','Klik op de archiefkast en kies Pak de pas.']:s.cheese?['Wie heeft er trek?','Het muisje zit in de groene kast.','Kies Kaasje onderaan en klik op de muis.']:s.mouse?['Waar zou ik een snack bewaren?','Ik bewaar kleine spullen in mijn bureau.','Klik op het houten front onder de telefoon en pak het kaasje.']:s.note?['Waar bewaar ik dossiers?','Zoek de kast met laden.','Klik op de groene archiefkast links.']:['Ik schrijf mezelf vaak briefjes.','Een beetje licht kan helpen.','Klik op de groene bureaulamp.'];
  if(s.last!==task()){s.last=task();s.level=0}let i=s.level;s.level=Math.min(2,i+1);s.hints=(s.hints||0)+1;save();panel('Een tip van shAArlok','<p>'+h[i]+'</p>',[['Terug',close],...(i<2?[['Nog een tip',hint]]:[])],'Hint '+(i+1)+' van 3');voice(h[i])
 }
@@ -81,15 +82,16 @@ function archive(){
 }
 function door(){
  if(!s.pass)return line('Zonder mijn toegangspas kom ik de serverruimte niet in.');
- s.done=true;save();panel('De verdwenen server','<p>Met de pas op zak stapt shAArlok de regen in. Op het plein richt ReporterAA haar camera op hem.</p><p>“Inspecteur! Wilt u de foto zien die ik zaterdag op de markt maakte?”</p><small>Hoofdstuk 1 voltooid</small><p>Toegangspas gevonden &nbsp; · &nbsp; Hints '+(s.hints||0)+' &nbsp; · &nbsp; Geheim '+(s.logo?1:0)+'/1</p>',[['Terug naar het bureau',close]],'AchterhAAl • Hier eindigt de eerste speelversie');voice('Op naar het stadsplein! Wat zou ReporterAA op die foto hebben staan?')
+ s.done=true;save();panel('De verdwenen server','<p>Met de pas op zak stapt shAArlok de regen in. Op het plein richt ReporterAA haar camera op hem.</p><p>“Inspecteur! Wilt u de foto zien die ik zaterdag op de markt maakte?”</p><small>Hoofdstuk 1 voltooid</small><p>Toegangspas gevonden &nbsp; · &nbsp; Hints '+(s.hints||0)+' &nbsp; · &nbsp; Geheim '+(s.logo?1:0)+'/1</p>',[['Terug naar het bureau',close],['Naar het stadsplein',naarPlein]],'AchterhAAl • Hoofdstuk 1');voice('Op naar het stadsplein! Wat zou ReporterAA op die foto hebben staan?')
 }
 function pop(x,y,txt){let e=document.createElement('div');e.className='fx';e.style.cssText='left:'+x+'px;top:'+y+'px';e.textContent=txt;main.append(e);setTimeout(()=>e.remove(),2100)}
 function spot(n,x,y,w,h,fn,emoji){
  let b=document.createElement('button');b.className='hit';b.ariaLabel=n;b.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
  b.onmouseenter=b.onfocus=()=>{label.textContent=n;label.style.left=Math.max(94,Math.min(905,x+w/2))+'px';label.style.top=Math.max(5,y-37)+'px';label.hidden=false};
  b.onmouseleave=b.onblur=()=>label.hidden=true;
- b.onclick=()=>{label.hidden=true;if(!s.call&&fn!==phone)return line('Eerst maar eens opnemen. Straks belt er iemand met een échte zaak!');if(held&&fn!==archive){held='';draw();return line('Hier heb ik geen kaasje voor nodig. Het gaat terug in mijn tas.')}if(emoji)pop(x+w/2-18,y+20,emoji);fn()};room.append(b)
+ b.onclick=()=>{label.hidden=true;if(!s.call&&fn!==phone)return line('Eerst maar eens opnemen. Straks belt er iemand met een échte zaak!');if(!s.plein&&held&&fn!==archive){held='';draw();return line('Hier heb ik geen kaasje voor nodig. Het gaat terug in mijn tas.')}if(emoji)pop(x+w/2-18,y+20,emoji);fn()};room.append(b)
 }
+function kantoor(){
 spot('Telefoon',205,267,116,75,phone);
 spot('Voordeur',5,52,146,332,door);
 spot('Archiefkast',181,113,102,152,archive);
@@ -107,6 +109,7 @@ spot('Ventilator',873,185,101,110,()=>{$('#fan').style.animationDuration='.25s';
 spot('Zakhorloge',444,315,68,31,()=>line('Zeven over acht. Dat zegt hij al sinds vorige week. Tijd voor een nieuwe batterij.'),'⌚');
 spot('Embleem',447,371,106,52,()=>{s.logo=true;save();line('Onder het embleem staat Ter AA gegraveerd. Geheim van het kantoor gevonden!')},'🏅');
 spot('Boeken',368,311,74,35,()=>line('Hoe vind ik alles terug? Deel twee. Deel één ben ik kwijt.'),'📚');
+}
 function start(){draw();panel('De verdwenen server','<p>Het regent in TerAAstad. Inspecteur shAArlok heeft eindelijk een rustige ochtend. Voor zolang het duurt…</p>',[['Zonder geluid',()=>{s.mute=true;begin()}],['Start onderzoek  →',()=>{s.mute=false;begin()}]],'AchterhAAl  •  Hoofdstuk 1',true);$('article').querySelector('small').style.display='block'}
-onkeydown=e=>{if(!s.started)return;if(e.key.toLowerCase()==='m'){if(!shade.hidden&&shade.className==='talk'&&s.started)$('footer button').click();else{stop();s.mute=!s.mute;draw()}}if(shade.hidden&&e.key.toLowerCase()==='l')room.classList.toggle('show');if(e.key==='Escape'&&shade.hidden){held='';draw()}}
-if(!s.started)start();else draw();
+onkeydown=e=>{if(!s.started)return;if(e.key.toLowerCase()==='m'){if(!shade.hidden&&shade.className==='talk'&&s.started)$('footer button').click();else{stop();s.mute=!s.mute;draw()}}if(shade.hidden&&e.key.toLowerCase()==='l'){room.classList.toggle('show');draw()}if(e.key==='Escape'&&shade.hidden){held='';draw()}}
+if(s.plein&&s.pass)naarPlein();else{kantoor();if(!s.started)start();else draw();}

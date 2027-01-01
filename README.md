@@ -4,7 +4,7 @@ Open `index.html` in de hoofdmap. Zolang er één spel is, opent de eerste zaak 
 
 ## Spellen
 
-- [01 · De verdwenen server](spellen/01-de-verdwenen-server/index.html) — hoofdstuk 1, het detectivebureau
+- [01 · De verdwenen server](spellen/01-de-verdwenen-server/index.html) — hoofdstuk 1 (detectivebureau) en hoofdstuk 2 (stadsplein)
 
 ## Een spel toevoegen
 

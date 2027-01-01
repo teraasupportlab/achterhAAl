@@ -8,3 +8,23 @@ nav button,.slot{width:77px;border:1px solid #b2875059;height:59px;border-radius
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}#pulse{left:236px;top:270px;width:74px;height:59px;border:4px solid #fff9a4;border-radius:50%;animation:ring 1s infinite;pointer-events:none}@keyframes ring{to{transform:scale(1.8);opacity:0}}.fx{pointer-events:none;z-index:2;font-size:37px;animation:pop 2s both;filter:drop-shadow(0 3px 3px #0008)}@keyframes pop{0%{opacity:0;transform:translateY(20px) scale(.3)}30%,70%{opacity:1;transform:translateY(-15px) rotate(-8deg)}100%{opacity:0;transform:translateY(-50px) rotate(12deg)}}
 #steam{left:626px;top:261px;box-shadow:0 0 12px 5px white;animation:mist 2s infinite}@keyframes mist{from{opacity:.5}to{transform:translate(6px,-28px) scale(2);opacity:0}}#fan{left:890px;top:206px;width:59px;height:59px;border-radius:50%;background:url(../afbeeldingen/bureau.png) -890px -206px/1000px 500px;animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#slip{left:323px;top:320px;width:42px;height:23px;background:repeating-linear-gradient(#ffe69a 0 6px,#ad794e 7px);transform:rotate(-9deg)}
 @media(prefers-reduced-motion:reduce){#rain,#steam,#fan{display:none}#pulse{animation:none}}
+main.plein{background-image:url(../afbeeldingen/plein.png)}
+.plein #steam,.plein #fan,.plein #slip{display:none}
+.plein #rain{inset:0 0 15%;pointer-events:none}
+.plein #rain i{animation-name:bui}
+@keyframes bui{from{transform:translate(48px,-30px) rotate(7deg)}to{transform:translate(0,440px) rotate(7deg)}}
+.camera article{width:638px;padding:16px 27px}
+.camera h1{font-size:24px;margin:2px 0 6px}
+.foto{height:290px;display:grid;grid-template-columns:31% 35% 34%;background:url(../afbeeldingen/markt.png) center/cover;outline:2px solid #ffe6af}
+.foto button{position:relative;cursor:zoom-in}
+.foto button:hover,.foto button:focus-visible{box-shadow:inset 0 0 18px #ffda7c;outline:2px dashed #fff}
+.foto b{position:absolute;left:27%;top:71%;font:bold 10px monospace;transform:rotate(20deg);color:#322215}
+.foto.zoom{background-size:230%;background-position:100% 85%}
+.foto.zoom button{display:none}
+.foto.zoom:after{content:"SRV-17";position:absolute;left:43%;top:55%;transform:rotate(20deg);font:bold 20px monospace;color:#322215}
+.foto.zoom{position:relative}
+#bijschrift{font-size:15px;margin:8px 0;line-height:1.2}
+.lijst{margin-bottom:16px}
+.lijst button{width:100%;display:grid;grid-template-columns:15% 23% 26% 36%;padding:10px 6px;text-align:left;background:#fff0c9;color:#241e17;border-bottom:1px dashed #816344;font-weight:600}
+.lijst button:hover,.lijst button:focus{background:#ffcc72}
+.logboek{padding:16px;background:#061915;color:#94ffcb;font:18px/1.6 monospace;border:1px solid #649586}
