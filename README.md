@@ -1,4 +1,4 @@
-# AchterhAAl 2.0.1
+# AchterhAAl 2.1
 
 Open de indexpagina. Alle negen zaken zijn speelbaar. Voortgang wordt per browser en per zaak opgeslagen. Gebruik voor GitHub Pages de volledige mappenstructuur.
 
@@ -12,7 +12,7 @@ Open de indexpagina. Alle negen zaken zijn speelbaar. Voortgang wordt per browse
 - [08 · De digitale voetafdruk](spellen/08-de-digitale-voetafdruk/index.html)
 - [09 · De saboteur](spellen/09-de-saboteur/index.html)
 
-De zaken 02 tot en met 09 zijn korte dossieronderzoeken met elk drie bewijsstukken en drie beslissingen. De knop Voorlezen gebruikt de browserstem. De gedeelde bestanden staan in gedeeld/. Elke zaak bevat een eigen zaak.js met het verhaal.
+De zaken 02 tot en met 09 zijn korte dossieronderzoeken met elk drie bewijsstukken en drie beslissingen. De knop Voorlezen gebruikt shAArlok. ReporterAA leest haar eigen notitie in zaak 02. De gedeelde bestanden staan in gedeeld/. Elke zaak bevat een eigen zaak.js met het verhaal.
 
 ## Verder spelen
 
@@ -21,3 +21,11 @@ Een bewaard spel uit 1.4 blijft werken. Klik na hoofdstuk 3 opnieuw op de blauwe
 ## Foto van de lege serverkast
 
 Plaats dit pakket uitsluitend in AchterhAAl. In hoofdstuk 3 klik je op het raam links of kies je Boek → Foto serverkast. De foto staat in de spelmap. De voortgang van zaak 01 wordt opgeslagen onder achterhaal.zaak01.v1. Bij de eerste start neemt het spel de voortgang van de eerdere versie over. ICTMCC blijft zelfstandig.
+
+## Robotstemmen
+
+Publiceer de uitgepakte bestanden in achterhAAl op teraasupportlab.github.io. De centrale Piper-module werkt op hetzelfde domein. Bij lokaal openen kun je zonder stemmen spelen. Open in zaak 01 Menu → Geluidstest voor alle vier de stemmen.
+
+Het spel laadt de stemmen per locatie en maakt de volgende dialoogzin vooraf. De eerste keer moet het apparaat de spraakmodellen downloaden. Ontbreekt een stem, dan blijft de tekst leesbaar. Er is geen overschakeling op een browserstem.
+
+CamerAA gebruikt het spelprofiel Pim met toonhoogte +2 en tempo 1,04. Een later gepubliceerd en goedgekeurd centraal profiel met de naam CamerAA krijgt automatisch voorrang. De overige robots gebruiken hun goedgekeurde centrale profielen.

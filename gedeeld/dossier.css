@@ -2,3 +2,4 @@
 article button{color:#ffefcf}
 article:focus{outline:none}
 article button:focus-visible{outline:3px solid #744d1b}
+article:has(#opties) h2{font-size:23px;margin:6px 0 8px}#opties button{padding:7px 12px}article .info{margin-top:5px}

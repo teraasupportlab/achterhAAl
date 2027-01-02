@@ -11,7 +11,7 @@ function stand(){
  return (s.laat===4?[v.brief,v.wagen,v.fotos,v.vak]:[v.rack,v.net,v.kabel,v.test,v.bel,s.opgelost]).filter(Boolean).length
 }
 const stap4=[
- ['Spreek de robot aan','Wie schreef het briefje?','Klik op de robot met de foto.'],
+ ['Spreek CamerAA aan','Wie schreef het briefje?','Klik op de robot met de foto.'],
  ['Volg de blauwe ruit','Kijk naar het lege voertuig.','Klik op de transportkar rechts.'],
  ['Leg de foto’s op volgorde','Gebruik de tijden op de kar.','Klik op de foto’s. Kies Lekkage, Inladen en daarna Aankomst.'],
  ['Onderzoek de afdruk','Waar wordt een foto vergroot?','Klik op het apparaat onder het rode licht en kies de afdruk van 10.33.'],
@@ -53,16 +53,16 @@ function slotMenu(){
 }
 function zaken(){location.href='../../index.html'}
 function opnieuw(){
- panel('Zaak 01 opnieuw spelen?','<p>Je wist alleen de aanwijzingen en voortgang van De verdwenen server. De andere zaken blijven bewaard.</p>',[['Annuleren',slotMenu],['Wis en begin',()=>{s={mute:s.mute,browser:s.browser};save();close();main.className='';room.replaceChildren();room.className='';kantoor();start()}]],'Nieuw onderzoek')
+ panel('Zaak 01 opnieuw spelen?','<p>Je wist alleen de aanwijzingen en voortgang van De verdwenen server. De andere zaken blijven bewaard.</p>',[['Annuleren',slotMenu],['Wis en begin',()=>{s={mute:s.mute};save();close();main.className='';room.replaceChildren();room.className='';kantoor();start()}]],'Nieuw onderzoek')
 }
 function nodig(){line('Eerst even mijn notities bekijken. '+slotTaak()+'.')}
 function donker(){
  const v=s.slot;
- spot('Fotorobot',385,180,185,237,()=>dialogue([
+ spot('CamerAA',385,180,185,237,()=>dialogue([
  ['shAArlok','Jij schoof dat briefje onder de deur! Waarom zit je hier in het donker?'],
- ['Fotorobot','Ik ontwikkel foto’s. Wit licht verpest mijn afdrukken. Mijn laatste bezoeker drukte op alle knopjes tegelijk.'],
+ ['CamerAA','Ik ben CamerAA. Ik ontwikkel foto’s. Wit licht verpest mijn afdrukken. Mijn laatste bezoeker drukte op alle knopjes tegelijk.'],
  ['shAArlok','Ik zoek een server. Zwart, zwaar en meestal nogal zwijgzaam.'],
- ['Fotorobot','Die kwam zaterdag op een kar binnen. Op de kar zit nog een bon. Mijn foto’s hangen aan de lijn.']],()=>{v.brief=true;draw();close()}));
+ ['CamerAA','Die kwam zaterdag op een kar binnen. Op de kar zit nog een bon. Mijn foto’s hangen aan de lijn.']],()=>{v.brief=true;draw();close()}));
  spot('Transportkar',667,225,172,192,()=>{
  if(!v.brief)return nodig();v.wagen=true;draw();
  panel('Onder de laadbak','<div class="logboek">◆ BLAUWE RUIT • SRV-17<br>10.31　Ingeladen bij overslagpunt B<br>10.33　Afgeleverd<br>10.34　Leeg retour</div><p>De bestemming is uitgelopen. Er zit een natte plek op het papier.</p>',[['Terug',close]],'Transportbon • Zaterdag')

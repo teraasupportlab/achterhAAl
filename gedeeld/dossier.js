@@ -5,12 +5,25 @@ function bewaar(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
 function pas(){const z=Math.min(1,innerWidth/1000,innerHeight/500);$('main').style.transform='scale('+z+')';$('#frame').style.cssText='width:'+1000*z+'px;height:'+500*z+'px'}
 onresize=pas;pas();$('h1').textContent=zaak.titel;$('header small').textContent='Zaak '+zaak.nr;
 function knop(el,t,fn,cls=''){let b=document.createElement('button');b.textContent=t;b.onclick=fn;b.className=cls;el.append(b);return b}
-function stopStem(){window.speechSynthesis?.cancel()}
+RobotSpraak.vooraf('shAArlok');
+if(zaak.nr==='02')RobotSpraak.vooraf('ReporterAA');
+function stopStem(){RobotSpraak.stop()}
+function lees(i,b){
+ if(b.dataset.actief){stopStem();b.textContent='Voorlezen';delete b.dataset.actief;return}
+ const naam=zaak.nr==='02'&&i===0?'ReporterAA':'shAArlok';
+ const tekst=Array.from(paneel.querySelectorAll('h2,p,#opties button')).map(e=>e.innerText.trim()).filter(Boolean).join('. ');
+ b.dataset.actief='1';
+ RobotSpraak.spreek(naam,tekst,fase=>{
+  b.textContent={laden:'Laden…',speelt:'Stop',klaar:'Voorlezen',fout:'Opnieuw lezen'}[fase];
+  if(fase==='klaar'||fase==='fout')delete b.dataset.actief;
+  if(fase==='fout')$('footer small').textContent=location.protocol==='file:'?'Open via GitHub Pages':'Stem niet geladen'
+ })
+}
 function teken(i=null){
  stopStem();vorig=i;bewaar();$('aside').innerHTML='<div class="cover"></div>';
  zaak.bron.forEach(([naam],j)=>{let b=knop($('aside'),(j+1)+'   '+naam,()=>teken(j),j===i?'active':'');if(s.gelezen.includes(j))b.innerHTML+='<span>✓</span>'});
  $('footer').innerHTML='<small>'+s.gelezen.length+'/3 bronnen　·　'+s.stap+'/3 stappen　·　'+s.tips+' hints</small>';
- knop($('footer'),'Voorlezen',()=>{stopStem();if(!window.speechSynthesis)return;let u=new SpeechSynthesisUtterance(paneel.innerText.replaceAll('shAArlok','Sjarlok'));u.lang='nl-NL';speechSynthesis.speak(u)});
+ const leesknop=knop($('footer'),'Voorlezen',()=>lees(i,leesknop));
  knop($('footer'),'Opnieuw',reset);
  knop($('footer'),s.stap===3?'Eindrapport':s.gelezen.length===3?'Naar de vragen':'Opdracht',()=>teken(),'gold');
  if(i!==null){

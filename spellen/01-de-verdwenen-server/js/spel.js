@@ -2,9 +2,9 @@ const $=q=>document.querySelector(q),main=$('main'),nav=$('nav'),room=$('section
 function resize(){let z=Math.min(1,innerWidth/1000,innerHeight/500);main.style.transform='scale('+z+')';$('#frame').style.cssText='width:'+1000*z+'px;height:'+500*z+'px'}
 onresize=resize;resize();
 for(let i=0;i<42;i++)$('#rain').innerHTML+='<i style="left:'+Math.random()*100+'%;animation-delay:-'+Math.random()+'s"></i>';
-let s={},held='',ctx,ringTimer,serial=0,previous;
+let s={},held='',ctx,ringTimer,previous;
 try{s=JSON.parse(localStorage.getItem(key) ?? localStorage.getItem('achterhaal.kantoor.v1'))||{}}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+function save(){delete s.browser;try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
 function sound(freq,dur=.15,delay=0){
  if(s.mute||!window.AudioContext)return;ontgrendel();if(!ctx)return;let a=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay;a.frequency.value=freq;a.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);a.start(t);a.stop(t+dur)
 }
@@ -20,7 +20,7 @@ function panel(title,body,buttons=[],tag='Detectivebureau  •  08.07 uur',talk=
 function line(t,fn=close,who='shAArlok',next='Verder',skip){
  panel(who,'<p>'+t+'</p>',[[s.mute?'Geluid aan':'Geluid uit',()=>{s.mute=!s.mute;draw();line(t,fn,who,next,skip)}],...(s.mute?[]:[['Herhaal',()=>voice(t,who)]]),...(skip?[['Overslaan',skip]]:[]),[next,fn]],'',true);voice(t,who)
 }
-function dialogue(lines,end,i=0){let [who,t]=lines[i];line(t,()=>i+1<lines.length?dialogue(lines,end,i+1):end(),who,'Verder',end)}
+function dialogue(lines,end,i=0){let [who,t]=lines[i];line(t,()=>i+1<lines.length?dialogue(lines,end,i+1):end(),who,'Verder',end);if(!s.mute&&lines[i+1])RobotSpraak.vooraf(...lines[i+1])}
 function begin(){s.started=true;draw();dialogue([['shAArlok','Maandagochtend. Het regent, mijn koffie is warm en er is nog geen enkele zaak binnengekomen. Heerlijk.'],['shAArlok','Dat had ik natuurlijk nooit moeten zeggen.']],()=>{close();ring()})}
 function phone(){
  if(s.call)return line('De lijn is bezet. Ik hoor alleen maar wachtmuziek van de koffieautomaat.');
@@ -39,6 +39,7 @@ const icons={
  Stil:'M2 10H7L14 4V24L7 18H2ZM19 10L26 17M26 10L19 17',
  Menu:'M3 6H25M3 14H25M3 22H25'}
 function draw(){
+ voorbereid();
  save();clearInterval(ringTimer);$('#pulse').hidden=!s.started||s.call;$('#slip').hidden=!s.note;
  if(s.started&&!s.call)ringTimer=setInterval(()=>{if(shade.hidden)ring()},3100);
  nav.innerHTML='<div id="task"><small>'+(s.laat?(s.laat===4?'04 / Donkere kamer':'05 / Serverkluis'):s.desk?'03 &nbsp; / &nbsp; ICT-servicedesk':s.plein?'02 &nbsp; / &nbsp; Stadsplein':'01 &nbsp; / &nbsp; Detectivebureau')+'</small>'+task()+'</div>';
