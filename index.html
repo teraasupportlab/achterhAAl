@@ -34,12 +34,30 @@ main{width:100%}.board{height:auto;padding:0 3cqw 3cqw}header{height:16cqw}h1{fo
 nav{position:relative}
 button{cursor:pointer;font:inherit;color:inherit}
 button:focus-visible{outline:.29cqw solid #80f5fe;outline-offset:.25cqw}
-#kilroy{position:absolute;z-index:3;left:54%;bottom:calc(66.6667% - .95cqw);width:10.5cqw;background:none;border:0;padding:0;line-height:0;overflow:hidden;border-radius:46% 46% 12% 12%}
-#kilroy img{width:100%;filter:drop-shadow(0 .3cqw .22cqw #0009);transition:transform .28s}
-#kilroy:hover img,#kilroy:focus-visible img{transform:rotate(-4deg);filter:brightness(1.13)}
+#kilroy{position:absolute;z-index:3;left:53%;bottom:calc(66.6667% - .95cqw);width:12cqw;overflow:hidden;pointer-events:none;visibility:hidden}
+#kilroy image{pointer-events:visiblePainted;cursor:default}
+.portrait{padding:0;flex-shrink:0}
 @media(prefers-reduced-motion:no-preference){
- .kijk img{animation:omhoog .86s both}
- @keyframes omhoog{0%{transform:translateY(103%)}65%{transform:translateY(3%) rotate(5deg)}100%{transform:none}}
+ #kilroy.kijk{animation:verschijn 5.4s .2s both}
+ .kijk .vingers{animation:grijp 5.4s .2s both}
+ .kijk .kop{animation:speur 5.4s .2s both;transform-origin:230px 248px}
+ .kijk .ogen{animation:blik 5.4s .2s both}
+ @keyframes verschijn{0%,100%{visibility:hidden}1%,99%{visibility:visible}}
+ @keyframes grijp{
+  0%,3%,98%,100%{transform:translateY(90px)}
+  12%,88%{transform:translateY(0)}
+ }
+ @keyframes speur{
+  0%,16%,85%,100%{transform:translateY(332px)}
+  30%,72%{transform:none}
+  39%,48%{transform:translate(-19px,2px) rotate(-6deg)}
+  58%,67%{transform:translate(19px,2px) rotate(6deg)}
+ }
+ @keyframes blik{
+  0%,31%,71%,100%{transform:none}
+  35%,48%{transform:translateX(-22px)}
+  55%,67%{transform:translateX(22px)}
+ }
 }
 dialog{background:radial-gradient(ellipse at 14% 55%,#366165,#132e35 42%,#0d2029);width:81cqw;padding:0;color:#ffefcd;border:.2cqw solid #e3b470;box-shadow:0 2cqw 6cqw #000b,inset 0 0 0 .55cqw #0a161c,inset 0 0 0 .66cqw #8a714c;border-radius:1.55cqw}
 dialog::backdrop{background:#010a10ce;backdrop-filter:blur(3px)}
@@ -61,7 +79,7 @@ dialog{width:94cqw}.welkom{display:block;padding:5cqw 6cqw}.welkom img{width:26c
 }
 </style>
 <main><div class="board">
-<header><div class="portrait"></div><h1>Achterh<em>AA</em>l</h1><div class="line"></div><h2>De zaken van shAArlok</h2></header>
+<header><button class="portrait" title="Uitleg van shAArlok" aria-label="Open de uitleg van shAArlok"></button><h1>Achterh<em>AA</em>l</h1><div class="line"></div><h2>De zaken van shAArlok</h2></header>
 <nav aria-label="Kies een zaak">
 <a class="tile" href="spellen/01-de-verdwenen-server/index.html" style="--x:0.5%;--y:var(--r0)"><b>Zaak 01</b><strong>De verdwenen<br>server</strong><small>▸ Speel</small></a>
 <a class="tile" href="spellen/02-de-verdwenen-bestanden/index.html" style="--x:50%;--y:var(--r0)"><b>Zaak 02</b><strong>De verdwenen<br>bestanden</strong><small>▸ Speel</small></a>
@@ -72,8 +90,22 @@ dialog{width:94cqw}.welkom{display:block;padding:5cqw 6cqw}.welkom img{width:26c
 <a class="tile" href="spellen/07-de-trage-computer/index.html" style="--x:0.5%;--y:var(--r2)"><b>Zaak 07</b><strong>De trage<br>computer</strong><small>▸ Speel</small></a>
 <a class="tile" href="spellen/08-de-digitale-voetafdruk/index.html" style="--x:50%;--y:var(--r2)"><b>Zaak 08</b><strong>De digitale<br>voetafdruk</strong><small>▸ Speel</small></a>
 <a class="tile" href="spellen/09-de-saboteur/index.html" style="--x:99.5%;--y:var(--r2)"><b>Zaak 09</b><strong>De saboteur</strong><small>▸ Speel</small></a>
-<button id="kilroy" title="Welkom bij AchterhAAl" aria-label="Open de uitleg van shAArlok"><img src="afbeeldingen/shaarlok-killroy.webp" alt=""></button>
-</nav></div>
+<svg id="kilroy" viewBox="0 -15 460 324" aria-hidden="true" focusable="false">
+<defs>
+ <clipPath id="handen"><path d="M20 309V267Q47 235 85 242Q126 244 128 282V309Z M337 309V279Q340 244 383 242Q415 240 440 266V309Z"/></clipPath>
+ <clipPath id="hoofd"><path d="M0 0H440V236H377Q336 241 335 283L314 300H146L130 283Q127 242 86 237H0Z"/></clipPath>
+ <clipPath id="display"><rect x="132" y="158" width="198" height="101" rx="33"/></clipPath>
+ <clipPath id="expressie"><rect x="153" y="159" width="157" height="95" rx="12"/></clipPath>
+</defs>
+<g class="kop">
+ <image clip-path="url(#hoofd)" href="afbeeldingen/shaarlok-killroy.webp" width="440" height="309"/>
+ <g clip-path="url(#display)">
+  <rect x="148" y="158" width="166" height="99" rx="18" fill="#100f0e"/>
+  <g class="ogen"><image clip-path="url(#expressie)" href="afbeeldingen/shaarlok-killroy.webp" width="440" height="309"/></g>
+ </g>
+</g>
+<g class="vingers"><image clip-path="url(#handen)" href="afbeeldingen/shaarlok-killroy.webp" width="440" height="309"/></g>
+</svg></nav></div>
 <dialog aria-labelledby="titel" aria-describedby="verhaal">
 <button id="dicht" aria-label="Sluiten">×</button>
 <div class="welkom">
@@ -128,7 +160,7 @@ toonVoortgang();addEventListener('pageshow',toonVoortgang);addEventListener('sto
  };
  pop.onclose=()=>{stop();try{sessionStorage.setItem(sleutel,'1')}catch{}robot.classList.add('kijk')};
  vind('dicht').onclick=vind('zaken').onclick=()=>pop.close();
- robot.onclick=toon;
+ document.querySelector('.portrait').onclick=toon;
  let gezien=false;try{gezien=sessionStorage.getItem(sleutel)==='1'}catch{}
  if(!gezien)toon();else robot.classList.add('kijk');
  addEventListener('pagehide',stop)
