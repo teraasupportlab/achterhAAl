@@ -30,6 +30,35 @@ strong{font-size:2.17cqw;line-height:1.04;text-shadow:0 .16cqw .28cqw #000;lette
 .tile:hover small{color:#ffdc94}
 @media(max-aspect-ratio:1/1){
 main{width:100%}.board{height:auto;padding:0 3cqw 3cqw}header{height:16cqw}h1{font-size:6.4cqw}h2{font-size:4cqw}.portrait{width:10cqw;height:10cqw}nav{height:auto;grid-template-columns:1fr;grid-template-rows:none;gap:3cqw}.tile{height:36cqw;border-radius:1.6cqw;padding:3.1cqw 4cqw}strong{font-size:6cqw}b,small{font-size:3.7cqw}}
+
+nav{position:relative}
+button{cursor:pointer;font:inherit;color:inherit}
+button:focus-visible{outline:.29cqw solid #80f5fe;outline-offset:.25cqw}
+#kilroy{position:absolute;z-index:3;left:54%;bottom:calc(66.6667% - .95cqw);width:10.5cqw;background:none;border:0;padding:0;line-height:0;overflow:hidden;border-radius:46% 46% 12% 12%}
+#kilroy img{width:100%;filter:drop-shadow(0 .3cqw .22cqw #0009);transition:transform .28s}
+#kilroy:hover img,#kilroy:focus-visible img{transform:rotate(-4deg);filter:brightness(1.13)}
+@media(prefers-reduced-motion:no-preference){
+ .kijk img{animation:omhoog .86s both}
+ @keyframes omhoog{0%{transform:translateY(103%)}65%{transform:translateY(3%) rotate(5deg)}100%{transform:none}}
+}
+dialog{background:radial-gradient(ellipse at 14% 55%,#366165,#132e35 42%,#0d2029);width:81cqw;padding:0;color:#ffefcd;border:.2cqw solid #e3b470;box-shadow:0 2cqw 6cqw #000b,inset 0 0 0 .55cqw #0a161c,inset 0 0 0 .66cqw #8a714c;border-radius:1.55cqw}
+dialog::backdrop{background:#010a10ce;backdrop-filter:blur(3px)}
+.welkom{display:grid;grid-template-columns:31cqw 1fr;align-items:center;padding:3.3cqw 3.8cqw 3.2cqw 1cqw}
+.welkom img{width:29cqw;filter:drop-shadow(0 .8cqw 1.1cqw #0007)}
+.welkom h2{color:#fff2cf;font:bold 3.65cqw Georgia;margin:1.1cqw 0 1.5cqw}
+.welkom p{font-size:1.96cqw;line-height:1.37;margin:0 0 1.2cqw;color:#fffbef}
+.acties{display:flex;gap:1cqw;margin-top:2cqw}
+.acties button{font:bold 1.72cqw Georgia;padding:1.05cqw 1.45cqw;border:.13cqw solid #efbd79;background:#11262d;border-radius:.65cqw}
+#zaken{background:linear-gradient(#ffe1a3,#dca95e);color:#281907;flex:1}
+.acties button:hover{filter:brightness(1.17)}
+#status{display:block;color:#9be8ed;font:1.36cqw Arial;min-height:1.6cqw;margin-top:.85cqw}
+#dicht{position:absolute;right:1.3cqw;top:1.1cqw;background:none;border:none;font:3cqw Arial;width:4cqw;height:4cqw}
+@media(max-aspect-ratio:1/1){
+#kilroy{left:69%;width:22cqw;bottom:calc(100% - 41cqw)}
+dialog{width:94cqw}.welkom{display:block;padding:5cqw 6cqw}.welkom img{width:26cqw;float:right;margin:4cqw 0 1cqw 2cqw}
+.welkom h2{font-size:6cqw}.welkom p{font-size:4.4cqw;margin-bottom:3cqw}.acties button{font-size:4cqw;padding:2.6cqw}
+#status{font-size:3.2cqw;min-height:4cqw}#dicht{font-size:6cqw;width:9cqw;height:9cqw}
+}
 </style>
 <main><div class="board">
 <header><div class="portrait"></div><h1>Achterh<em>AA</em>l</h1><div class="line"></div><h2>De zaken van shAArlok</h2></header>
@@ -43,7 +72,19 @@ main{width:100%}.board{height:auto;padding:0 3cqw 3cqw}header{height:16cqw}h1{fo
 <a class="tile" href="spellen/07-de-trage-computer/index.html" style="--x:0.5%;--y:var(--r2)"><b>Zaak 07</b><strong>De trage<br>computer</strong><small>▸ Speel</small></a>
 <a class="tile" href="spellen/08-de-digitale-voetafdruk/index.html" style="--x:50%;--y:var(--r2)"><b>Zaak 08</b><strong>De digitale<br>voetafdruk</strong><small>▸ Speel</small></a>
 <a class="tile" href="spellen/09-de-saboteur/index.html" style="--x:99.5%;--y:var(--r2)"><b>Zaak 09</b><strong>De saboteur</strong><small>▸ Speel</small></a>
-</nav></div></main>
+<button id="kilroy" title="Welkom bij AchterhAAl" aria-label="Open de uitleg van shAArlok"><img src="afbeeldingen/shaarlok-killroy.webp" alt=""></button>
+</nav></div>
+<dialog aria-labelledby="titel" aria-describedby="verhaal">
+<button id="dicht" aria-label="Sluiten">×</button>
+<div class="welkom">
+<img alt="Inspecteur shAArlok met zijn vergrootglas" src="gedeeld/robots/shaarlok.webp">
+<div><b>TerAAstad　•　Recherche</b><h2 id="titel">Welkom, speurneus!</h2>
+<div id="verhaal"><p>Ik ben shAArlok. Er liggen negen zaken op mijn bureau. Een verdwenen server, een laptop in het bos… Ik kan wel een extra paar ogen gebruiken.</p>
+<p>Kies een zaak en zoek naar aanwijzingen. Mijn loep laat je zien waar je kunt klikken. In je boek lees je de sporen terug.</p>
+<p>En kijk goed tussen de tegels. Daar vind je mij!</p></div>
+<div class="acties"><button id="luister">▶︎ Luister</button><button id="zaken" autofocus>Kies een zaak →</button></div>
+<span role="status" id="status"></span></div></div></dialog>
+</main><script src="gedeeld/stemmen.js?v=30"></script>
 <script>
 function toonVoortgang(){
  document.querySelectorAll('a.tile').forEach((a,i)=>{
@@ -57,4 +98,39 @@ function toonVoortgang(){
  })
 }
 toonVoortgang();addEventListener('pageshow',toonVoortgang);addEventListener('storage',toonVoortgang)
+</script>
+<script>
+(()=>{
+ const vind=id=>document.getElementById(id), pop=document.querySelector('dialog'), robot=vind('kilroy'), luister=vind('luister'),status=vind('status');
+ const zinnen=['Welkom, speurneus!',...[...document.querySelectorAll('#verhaal p')].map(p=>p.textContent)];
+ const sleutel='achterhaal.intro.31';
+ let beurt=0,bezig=false;
+ function toon(){
+  robot.classList.remove('kijk');pop.showModal();
+  for(const zin of zinnen)RobotSpraak.vooraf('shAArlok',zin);
+ }
+ function stop(){
+  beurt++;bezig=false;RobotSpraak.stop();luister.textContent='▶︎ Luister';status.textContent='';
+ }
+ luister.onclick=()=>{
+  if(bezig)return stop();
+  bezig=true;const id=++beurt;luister.textContent='■ Stop';
+  function lees(n){
+   RobotSpraak.spreek('shAArlok',zinnen[n],st=>{
+    if(id!==beurt)return;
+    if(st==='laden')status.textContent='Stem laden…';
+    if(st==='speelt')status.textContent='shAArlok spreekt';
+    if(st==='fout'){stop();status.textContent='Stem niet beschikbaar. Probeer het online opnieuw.'}
+    if(st==='klaar'){if(n+1<zinnen.length)lees(n+1);else{stop();luister.textContent='▶︎ Opnieuw'}}
+   })
+  }
+  lees(0)
+ };
+ pop.onclose=()=>{stop();try{sessionStorage.setItem(sleutel,'1')}catch{}robot.classList.add('kijk')};
+ vind('dicht').onclick=vind('zaken').onclick=()=>pop.close();
+ robot.onclick=toon;
+ let gezien=false;try{gezien=sessionStorage.getItem(sleutel)==='1'}catch{}
+ if(!gezien)toon();else robot.classList.add('kijk');
+ addEventListener('pagehide',stop)
+})();
 </script></html>

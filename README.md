@@ -1,4 +1,6 @@
-# AchterhAAl 3.0
+# AchterhAAl 3.1
+
+Bij het eerste bezoek per tabblad verschijnt shAArlok. De knop Luister speelt de vooraf geladen introductie via sprAAk. Met Kies een zaak of Escape sluit je de uitleg. Klik tussen de tegels op de kleine shAArlok om hem opnieuw te openen.
 
 Open de indexpagina. Alle negen zaken zijn speelbaar. Voortgang wordt per browser en per zaak opgeslagen. Gebruik voor GitHub Pages de volledige mappenstructuur.
 
@@ -40,4 +42,4 @@ Tegel 02 opent het avontuur met vijf locaties. Onderzoek alle voorwerpen met de 
 
 In de drukkerij kun je de voorpagina afdrukken of via de afdrukdialoog als PDF bewaren. De knop Kort dossier in het startscherm en menu opent de eerdere versie. Beide varianten hebben een eigen voortgang. De tegel toont de voortgang van het nieuwe avontuur.
 
-Pak de update uit in de hoofdmap van achterhAAl boven op versie 2.3. Er zijn geen wijzigingen in ICTMCC of sprAAk nodig.
+Pak de update uit in de hoofdmap van achterhAAl boven op versie 3.0. Er zijn geen wijzigingen in ICTMCC of sprAAk nodig.
