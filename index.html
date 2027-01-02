@@ -47,9 +47,9 @@ main{width:100%}.board{height:auto;padding:0 3cqw 3cqw}header{height:16cqw}h1{fo
 <script>
 function toonVoortgang(){
  document.querySelectorAll('a.tile').forEach((a,i)=>{
- try{const s=JSON.parse(localStorage.getItem('achterhaal.zaak'+String(i+1).padStart(2,'0')+'.v1') ?? (i ? null : localStorage.getItem('achterhaal.kantoor.v1')));
- const klaar=i?s?.stap===3:s?.opgelost;
- a.querySelector('small').textContent=klaar?'✓ Opgelost':(i?s?.gelezen?.length:s?.started)?'▸ Verder spelen':'▸ Speel';
+ try{const s=JSON.parse(localStorage.getItem(i===1?'achterhaal.zaak02.avontuur.v1':'achterhaal.zaak'+String(i+1).padStart(2,'0')+'.v1') ?? (i ? null : localStorage.getItem('achterhaal.kantoor.v1')));
+ const klaar=i>1?s?.stap===3:s?.opgelost;
+ a.querySelector('small').textContent=klaar?'✓ Opgelost':(i>1?s?.gelezen?.length:s?.started)?'▸ Verder spelen':'▸ Speel';
  a.classList.toggle('klaar',!!klaar)}catch{}
  })
 }

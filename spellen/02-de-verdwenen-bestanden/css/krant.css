@@ -1,0 +1,44 @@
+*{box-sizing:border-box}body{margin:0;height:100dvh;background:radial-gradient(ellipse,#26383e,#080e15 73%);display:grid;place-items:center;color:#fff4d9;font:17px system-ui;overflow:hidden}#frame{position:relative}main{transform-origin:top left;width:1000px;height:500px;position:absolute;overflow:hidden;background:#10181a url(../afbeeldingen/bureau.png) center/cover;box-shadow:0 12px 64px #000b;border-radius:12px}button{cursor:pointer;color:inherit;font:inherit;background:transparent;border:none;padding:0;touch-action:manipulation}button:focus-visible{outline:3px solid #fff}#rain,.hit,.fx,#label,#brand,#pulse,#steam,#fan,#slip{position:absolute}#rain{inset:10% 4% 55% 76%;overflow:hidden;pointer-events:none}#rain i{position:absolute;background:linear-gradient(transparent,#b7e7ffad);height:21px;width:1px;animation:drop .8s linear infinite}@keyframes drop{from{transform:translate(24px,-23px) rotate(7deg)}to{transform:translate(-5px,195px) rotate(7deg)}}
+#brand{top:12px;left:14px;background:#102127ed;border:1px solid #c89a50;padding:6px 14px;border-radius:8px;font:bold 22px Georgia;color:#ffdf9a;box-shadow:0 3px 8px #0006}#brand span{color:white;font:600 12px system-ui;letter-spacing:1px;margin-left:10px}
+.hit{border-radius:16px;cursor:zoom-in}.hit:hover,.show .hit{box-shadow:inset 0 0 18px #ffe0a288;outline:1px dashed #fff3bdaf}#label{pointer-events:none;background:#101f25f5;border:1px solid #f1c06b;padding:5px 12px;border-radius:7px;transform:translateX(-50%);font-weight:bold;font-size:15px;z-index:3}
+nav{display:flex;position:absolute;align-items:center;bottom:0;width:100%;height:75px;background:linear-gradient(#1b3135,#0b171c);border-top:2px solid #cb9550;box-shadow:0 -4px 14px #0008;padding:0 13px;gap:7px}
+nav button,.slot{width:77px;border:1px solid #b2875059;height:59px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:600;background:#08131880}nav button:hover,.active{background:#69502d; border-color:#ffdc91}svg{height:27px;width:30px;stroke:#ffcf80;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}#task{width:276px;padding:0 6px;font-size:16px;font-weight:600;line-height:1.2}small{color:#f6bf66;font:bold 12px system-ui;letter-spacing:1.8px;display:block;margin-bottom:5px;text-transform:uppercase}.slot{color:#698081;font:24px Georgia}
+#shade{position:absolute;inset:0;background:#040d14a8;display:grid;place-items:center;z-index:5}#shade[hidden],[hidden]{display:none!important}article{width:570px;padding:25px 30px;background:linear-gradient(135deg,#20393e,#0b191e);border:2px solid #d5ab68;box-shadow:0 7px 40px #000c,inset 0 0 0 5px #0e2025,inset 0 0 0 6px #8e7547;border-radius:16px;animation:rise .2s ease-out}h1{font: bold 31px Georgia;color:#ffdc98;margin:5px 0 10px}p{line-height:1.45;margin:10px 0 17px}footer{display:flex;gap:9px;justify-content:flex-end;align-items:center;flex-wrap:wrap}footer button{padding:9px 16px;border:1px solid #d1a462;border-radius:7px;font-size:16px}footer button:last-child{background:linear-gradient(#ffdf96,#e2ad58);color:#281a0b;font-weight:bold}footer button:hover{filter:brightness(1.2);box-shadow:0 0 9px #ffda7c55}
+#shade.talk{align-items:end;background:linear-gradient(transparent 55%,#040d1499);padding-bottom:12px}.talk article{width:826px;padding:15px 23px}.talk h1{font-size:23px;margin:0}.talk p{font-size:19px;margin:5px 0 10px}.talk footer button:first-child{margin-right:auto}@keyframes rise{from{opacity:0;transform:translateY(12px)}}#pulse{left:236px;top:270px;width:74px;height:59px;border:4px solid #fff9a4;border-radius:50%;animation:ring 1s infinite;pointer-events:none}@keyframes ring{to{transform:scale(1.8);opacity:0}}.fx{pointer-events:none;z-index:2;font-size:37px;animation:pop 2s both;filter:drop-shadow(0 3px 3px #0008)}@keyframes pop{0%{opacity:0;transform:translateY(20px) scale(.3)}30%,70%{opacity:1;transform:translateY(-15px) rotate(-8deg)}100%{opacity:0;transform:translateY(-50px) rotate(12deg)}}
+#tijd{position:absolute;top:12px;right:14px;padding:8px 13px;border:1px solid #d5ab68;border-radius:8px;background:#102127ed;font-weight:bold;color:#ffdf9a}
+#brand,#tijd{pointer-events:none;z-index:2}
+article{width:685px;padding:20px 26px}
+h1{font-size:28px}p{margin:8px 0 14px;line-height:1.35}
+nav button{width:72px}#task{width:316px}
+footer button{padding:9px 13px}
+#spraak{float:right;color:#9ad5cc;font:14px system-ui}
+.papier{background:#ffedbe;color:#352315;font:19px/1.45 Georgia;padding:14px 18px;margin:12px 0 18px;box-shadow:0 6px 12px #0005;transform:rotate(-.6deg)}
+.lijst{display:grid;gap:6px;margin:10px 0 15px}
+.lijst button,.route button,.vak button{border:1px solid #b69158;padding:10px;background:#0b1c21;border-radius:6px;text-align:left}
+.lijst button:hover,.route button:hover,.vak button:hover{background:#5b4528}
+.route{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.route button:disabled,.lijst button:disabled{opacity:.6;cursor:default}
+pre{background:#08191f;color:#adf6d8;padding:14px;font:17px/1.5 monospace;white-space:pre-wrap}
+.vak{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.vak button{text-align:center}.vak b{display:block;color:#ffdb85}
+.stempel{font:bold 20px system-ui;display:inline-block;transform:rotate(-4deg);color:#006246;border:3px double;padding:4px 10px}
+#shade.krant article{background:#f7e9c3;color:#202427;border:7px double #41362b;border-radius:0;box-shadow:0 8px 26px #0009;width:730px;padding:12px 22px}
+.krant h1{font:900 42px Georgia;text-align:center;border-block:3px double #543b28;color:#222;margin:4px 0}
+.krant small{color:#603b20;text-align:center}.krant footer button{background:#133138;color:#fff4d9}
+.krant h2{font:bold 25px Georgia;margin:8px 0}
+.kolom{display:grid;grid-template-columns:1fr 1fr;gap:16px;font:17px/1.25 Georgia;margin-bottom:10px}
+.kolom img{width:100%;height:123px;object-fit:cover;filter:sepia(.52);border:1px solid #66543b}
+#shade.krant p{font:17px/1.25 Georgia;margin:4px 0 8px}
+@media print{body{display:block;background:white}main{transform:none!important;box-shadow:none;background:none!important}main>:not(#shade),footer{display:none!important}#shade{background:white!important}.krant article{box-shadow:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+main.druk{animation:druk .14s linear 10 alternate}
+@keyframes druk{to{background-position:center calc(50% + 1px)}}
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ body,#frame,main,#shade{width:100%!important;height:auto!important;display:block!important;position:static!important;overflow:visible}
+ .krant article{margin:auto;width:100%!important;padding:25px 32px!important;animation:none}
+ .krant h1{font-size:64px}.krant h2{font-size:34px;margin:18px 0}
+ .krant .kolom{gap:26px}.kolom img{height:215px}
+ .krant .kolom p,.krant .kolom b{font:23px/1.35 Georgia!important}
+}
+@media(prefers-reduced-motion:reduce){main.druk{animation:none}}

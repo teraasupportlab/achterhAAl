@@ -1,4 +1,4 @@
-# AchterhAAl 2.1
+# AchterhAAl 2.3
 
 Open de indexpagina. Alle negen zaken zijn speelbaar. Voortgang wordt per browser en per zaak opgeslagen. Gebruik voor GitHub Pages de volledige mappenstructuur.
 
@@ -12,7 +12,7 @@ Open de indexpagina. Alle negen zaken zijn speelbaar. Voortgang wordt per browse
 - [08 · De digitale voetafdruk](spellen/08-de-digitale-voetafdruk/index.html)
 - [09 · De saboteur](spellen/09-de-saboteur/index.html)
 
-De zaken 02 tot en met 09 zijn korte dossieronderzoeken met elk drie bewijsstukken en drie beslissingen. De knop Voorlezen gebruikt shAArlok. ReporterAA leest haar eigen notitie in zaak 02. De gedeelde bestanden staan in gedeeld/. Elke zaak bevat een eigen zaak.js met het verhaal.
+De zaken 03 tot en met 09 zijn korte dossieronderzoeken met elk drie bewijsstukken en drie beslissingen. De knop Voorlezen gebruikt shAArlok. ReporterAA leest haar eigen notitie in zaak 02. De gedeelde bestanden staan in gedeeld/. Elke korte zaak bevat een eigen zaak.js met het verhaal.
 
 ## Verder spelen
 
@@ -29,3 +29,11 @@ Publiceer de uitgepakte bestanden in achterhAAl op teraasupportlab.github.io. De
 Het spel laadt de stemmen per locatie en maakt de volgende dialoogzin vooraf. De eerste keer moet het apparaat de spraakmodellen downloaden. Ontbreekt een stem, dan blijft de tekst leesbaar. Er is geen overschakeling op een browserstem.
 
 CamerAA gebruikt het spelprofiel Pim met toonhoogte +2 en tempo 1,04. Een later gepubliceerd en goedgekeurd centraal profiel met de naam CamerAA krijgt automatisch voorrang. De overige robots gebruiken hun goedgekeurde centrale profielen.
+
+## Zaak 02 · De verdwenen bestanden
+
+Tegel 02 opent het avontuur met vijf locaties. Onderzoek alle voorwerpen met de muis of gebruik Tab en Enter. De loep (L) toont de klikplekken. Geluid (M) schakelt de stemmen en effecten aan of uit. Het boek en de kaart bewaren de aanwijzingen en de vrijgespeelde locaties. Gebruik Hint voor twee niveaus van hulp. De klok volgt de opdrachten, dus er is geen tijdstraf voor lezen of luisteren.
+
+In de drukkerij kun je de voorpagina afdrukken of via de afdrukdialoog als PDF bewaren. De knop Kort dossier in het startscherm en menu opent de eerdere versie. Beide varianten hebben een eigen voortgang. De tegel toont de voortgang van het nieuwe avontuur.
+
+Pak de update uit in de hoofdmap van achterhAAl boven op versie 2.2. Er zijn geen wijzigingen in ICTMCC of sprAAk nodig.
