@@ -1,4 +1,4 @@
-# AchterhAAl 2.3
+# AchterhAAl 3.0
 
 Open de indexpagina. Alle negen zaken zijn speelbaar. Voortgang wordt per browser en per zaak opgeslagen. Gebruik voor GitHub Pages de volledige mappenstructuur.
 
@@ -12,7 +12,11 @@ Open de indexpagina. Alle negen zaken zijn speelbaar. Voortgang wordt per browse
 - [08 · De digitale voetafdruk](spellen/08-de-digitale-voetafdruk/index.html)
 - [09 · De saboteur](spellen/09-de-saboteur/index.html)
 
-De zaken 03 tot en met 09 zijn korte dossieronderzoeken met elk drie bewijsstukken en drie beslissingen. De knop Voorlezen gebruikt shAArlok. ReporterAA leest haar eigen notitie in zaak 02. De gedeelde bestanden staan in gedeeld/. Elke korte zaak bevat een eigen zaak.js met het verhaal.
+## Zaken 03 tot en met 09
+
+Elke zaak heeft vijf locaties. Zoek per locatie twee sporen en een optioneel geheim. Gebruik L voor de loep, M voor geluid en het boek voor de aanwijzingen. Via de kaart kun je gemiste geheimen terugvinden. Het eindrapport kan worden afgedrukt of als PDF worden opgeslagen.
+
+De oude korte dossiers blijven bereikbaar via Kort dossier. Hun voortgang staat los van de avonturen. Iedere spelmap bevat een eigen avontuur.js met de teksten en opdrachten. De nieuwe avonturen delen de spelcode, robotportretten en achtergronden in gedeeld/. De teksten worden bij het openen opgehaald. De stemmen en de eerstvolgende zinnen worden per scène vooraf geladen.
 
 ## Verder spelen
 
@@ -36,4 +40,4 @@ Tegel 02 opent het avontuur met vijf locaties. Onderzoek alle voorwerpen met de 
 
 In de drukkerij kun je de voorpagina afdrukken of via de afdrukdialoog als PDF bewaren. De knop Kort dossier in het startscherm en menu opent de eerdere versie. Beide varianten hebben een eigen voortgang. De tegel toont de voortgang van het nieuwe avontuur.
 
-Pak de update uit in de hoofdmap van achterhAAl boven op versie 2.2. Er zijn geen wijzigingen in ICTMCC of sprAAk nodig.
+Pak de update uit in de hoofdmap van achterhAAl boven op versie 2.3. Er zijn geen wijzigingen in ICTMCC of sprAAk nodig.

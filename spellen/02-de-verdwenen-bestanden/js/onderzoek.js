@@ -106,7 +106,7 @@ function menu(){
 function reset(){
  venster('Opnieuw beginnen?','<p>Je wist alleen de voortgang van dit avontuur. Het korte dossier en de overige zaken blijven bewaard.</p>',[['Annuleren',menu],['Begin opnieuw',()=>{s=vers();ga(0);start()}]])
 }
-function start(){
+function start(){if(!s.mute)RobotSpraak.vooraf('shAArlok','Sinds de server terug is, heb ik eindelijk tijd om de krant te lezen.');
  function begin(mute){s.started=true;s.mute=mute;teken();praat([['shAArlok','Sinds de server terug is, heb ik eindelijk tijd om de krant te lezen.'],['shAArlok','Tenminste… als er vandaag een krant verschijnt.']],()=>{sluit();bel()})}
  venster('De verdwenen bestanden','<p>De schoolkrant moet vóór twaalf uur naar de drukker. Maar wie heeft alle twintig pagina’s laten verdwijnen?</p>',[['Alle zaken',zaken],['Kort dossier',kort],['Zonder geluid',()=>begin(true)],['Start onderzoek',()=>begin(false)]],'AchterhAAl • Zaak 02')
 }
