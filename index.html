@@ -77,9 +77,13 @@ dialog{width:94cqw}.welkom{display:block;padding:5cqw 6cqw}.welkom img{width:26c
 .welkom h2{font-size:6cqw}.welkom p{font-size:4.4cqw;margin-bottom:3cqw}.acties button{font-size:4cqw;padding:2.6cqw}
 #status{font-size:3.2cqw;min-height:4cqw}#dicht{font-size:6cqw;width:9cqw;height:9cqw}
 }
+
+#intro{border:.14cqw solid #edc17c;color:#ffe1ab;background:#10292e;font:bold 1.8cqw Georgia;padding:.73cqw 1.6cqw;border-radius:.65cqw}
+#intro:hover{color:#10292e;background:#edc17c}
+@media(max-aspect-ratio:1/1){header h2{display:none}#intro{font-size:4.4cqw;padding:1.55cqw 3cqw;border-radius:1.5cqw}}
 </style>
 <main><div class="board">
-<header><button class="portrait" title="Uitleg van shAArlok" aria-label="Open de uitleg van shAArlok"></button><h1>Achterh<em>AA</em>l</h1><div class="line"></div><h2>De zaken van shAArlok</h2></header>
+<header><button class="portrait" title="Uitleg van shAArlok" aria-label="Open de uitleg van shAArlok"></button><h1>Achterh<em>AA</em>l</h1><div class="line"></div><h2>De zaken van shAArlok</h2><button id="intro" aria-haspopup="dialog">Intro</button></header>
 <nav aria-label="Kies een zaak">
 <a class="tile" href="spellen/01-de-verdwenen-server/index.html" style="--x:0.5%;--y:var(--r0)"><b>Zaak 01</b><strong>De verdwenen<br>server</strong><small>▸ Speel</small></a>
 <a class="tile" href="spellen/02-de-verdwenen-bestanden/index.html" style="--x:50%;--y:var(--r0)"><b>Zaak 02</b><strong>De verdwenen<br>bestanden</strong><small>▸ Speel</small></a>
@@ -135,17 +139,18 @@ toonVoortgang();addEventListener('pageshow',toonVoortgang);addEventListener('sto
 (()=>{
  const vind=id=>document.getElementById(id), pop=document.querySelector('dialog'), robot=vind('kilroy'), luister=vind('luister'),status=vind('status');
  const zinnen=['Welkom, speurneus!',...[...document.querySelectorAll('#verhaal p')].map(p=>p.textContent)];
- const sleutel='achterhaal.intro.31';
+
  let beurt=0,bezig=false;
  function toon(){
   robot.classList.remove('kijk');pop.showModal();
-  for(const zin of zinnen)RobotSpraak.vooraf('shAArlok',zin);
+  for(const zin of zinnen)window.RobotSpraak?.vooraf('shAArlok',zin);
  }
  function stop(){
-  beurt++;bezig=false;RobotSpraak.stop();luister.textContent='▶︎ Luister';status.textContent='';
+  beurt++;bezig=false;window.RobotSpraak?.stop();luister.textContent='▶︎ Luister';status.textContent='';
  }
  luister.onclick=()=>{
   if(bezig)return stop();
+  if(!window.RobotSpraak){status.textContent='Stem niet beschikbaar.';return}
   bezig=true;const id=++beurt;luister.textContent='■ Stop';
   function lees(n){
    RobotSpraak.spreek('shAArlok',zinnen[n],st=>{
@@ -158,11 +163,13 @@ toonVoortgang();addEventListener('pageshow',toonVoortgang);addEventListener('sto
   }
   lees(0)
  };
- pop.onclose=()=>{stop();try{sessionStorage.setItem(sleutel,'1')}catch{}robot.classList.add('kijk')};
+ pop.onclose=()=>{stop();robot.classList.add('kijk')};
  vind('dicht').onclick=vind('zaken').onclick=()=>pop.close();
  document.querySelector('.portrait').onclick=toon;
- let gezien=false;try{gezien=sessionStorage.getItem(sleutel)==='1'}catch{}
- if(!gezien)toon();else robot.classList.add('kijk');
+ vind('intro').onclick=toon;
+ const terugUitSpel=document.referrer.startsWith(new URL('spellen/',location.href).href)
+   && performance.getEntriesByType('navigation')[0]?.type!=='reload';
+ if(terugUitSpel)robot.classList.add('kijk');else toon();
  addEventListener('pagehide',stop)
 })();
 </script></html>
